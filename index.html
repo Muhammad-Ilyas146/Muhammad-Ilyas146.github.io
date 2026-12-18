@@ -3,326 +3,624 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Ilyas, AI Engineer</title>
-<meta name="description" content="AI Engineer in Lahore. I build LLM agents, RAG systems and browser automation for businesses, and every project ships with a measured evaluation.">
-<meta property="og:title" content="Muhammad Ilyas, AI Engineer">
-<meta property="og:description" content="LLM agents, RAG and automation, each with a published evaluation against a simpler baseline.">
+<title>Muhammad Ilyas · AI Engineer</title>
+<meta name="description" content="AI Engineer building LLM agents, RAG systems and browser automation for businesses. Every project ships with a measured evaluation.">
+<meta name="theme-color" content="#07090F">
+<meta property="og:title" content="Muhammad Ilyas · AI Engineer">
+<meta property="og:description" content="AI agents that take real actions, and the numbers that prove they work.">
 <meta property="og:image" content="https://muhammad-ilyas146.github.io/support-agent-poster.jpg">
 <meta property="og:url" content="https://muhammad-ilyas146.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316202A'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23F2F4F1' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366F1'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
 <style>
-  @font-face { font-family: "Newsreader"; font-style: normal; font-display: swap; font-weight: 200 800; src: url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2-variations"); }
-  @font-face { font-family: "Newsreader"; font-style: italic; font-display: swap; font-weight: 200 800; src: url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2-variations"); }
-  @font-face { font-family: "Public Sans"; font-weight: 400; font-display: swap; src: url(fonts/public-sans-latin-400-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Public Sans"; font-weight: 500; font-display: swap; src: url(fonts/public-sans-latin-500-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Public Sans"; font-weight: 600; font-display: swap; src: url(fonts/public-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap; src: url(fonts/geist-latin-wght-normal.woff2) format("woff2-variations"); }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: swap; src: url(fonts/geist-mono-latin-wght-normal.woff2) format("woff2-variations"); }
 
-  :root {
-    --paper: #F2F4F1;
-    --paper-2: #E8ECE7;
-    --ink: #16202A;
-    --ink-2: #4F5B66;
-    --rule: #CDD4CF;
-    --accent: #1F3FAE;
-    --serif: "Newsreader", Georgia, "Times New Roman", serif;
-    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --gutter: 13rem;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: 1.1875rem;
-    line-height: 1.6;
-    font-optical-sizing: auto;
-  }
-  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+:root {
+  --bg: #07090F;
+  --card: rgba(255, 255, 255, 0.035);
+  --card-hover: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #ECEEF5;
+  --muted: #8C93A8;
+  --dim: #5C6378;
+  --indigo: #6366F1;
+  --cyan: #22D3EE;
+  --teal: #2DD4BF;
+  --green: #34D399;
+  --amber: #FBBF24;
+  --red: #F87171;
+  --grad: linear-gradient(120deg, #818CF8 0%, #22D3EE 55%, #2DD4BF 100%);
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 20px;
+  --max: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+html, body { overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+video { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
 
-  .page { max-width: 72rem; margin: 0 auto; padding: 0 2rem; }
+/* ---------- background ---------- */
+.bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.bg::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45; }
+.blob.a { width: 560px; height: 560px; background: #4F46E5; top: -220px; left: -120px; animation: drift 18s ease-in-out infinite alternate; }
+.blob.b { width: 480px; height: 480px; background: #0891B2; top: -140px; right: -140px; opacity: 0.35; animation: drift 22s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(60px, 40px) scale(1.08); } }
 
-  /* ----- header ----- */
-  .masthead { padding: 5.5rem 0 3rem; display: grid; grid-template-columns: var(--gutter) 1fr; gap: 0 2.5rem; }
-  .masthead .who { font-family: var(--sans); font-size: 0.9375rem; color: var(--ink-2); line-height: 1.5; padding-top: 0.6rem; }
-  .masthead .who strong { display: block; color: var(--ink); font-weight: 600; font-size: 1rem; }
-  h1 {
-    font-weight: 500;
-    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-    margin: 0 0 1.5rem;
-    max-width: 19ch;
-  }
-  .lede { max-width: 38rem; margin: 0 0 1.75rem; color: var(--ink-2); }
-  .contact { font-family: var(--sans); font-size: 0.9375rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
-  .contact a { font-weight: 500; }
+/* ---------- nav ---------- */
+.nav { position: sticky; top: 14px; z-index: 50; margin-top: 14px; }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 10px 10px 16px; border: 1px solid var(--border); border-radius: 999px;
+  background: rgba(10, 13, 22, 0.6); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; }
+.logo {
+  width: 32px; height: 32px; border-radius: 10px; background: var(--grad);
+  display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff;
+  box-shadow: 0 6px 24px -6px rgba(99, 102, 241, 0.8);
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-links a { padding: 8px 14px; border-radius: 999px; color: var(--muted); font-size: 14px; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
 
-  /* ----- sections with a name in the gutter ----- */
-  section { display: grid; grid-template-columns: var(--gutter) 1fr; gap: 0 2.5rem; border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; }
-  section > h2 {
-    font-family: var(--sans);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    margin: 0.35rem 0 1rem;
-    color: var(--ink);
-  }
-  .body { min-width: 0; }
-  .note { font-family: var(--sans); font-size: 0.9375rem; color: var(--ink-2); max-width: 44rem; margin: 0 0 1.5rem; line-height: 1.55; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+  font-weight: 500; font-size: 15px; border: 1px solid transparent; cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s;
+}
+.btn svg { width: 17px; height: 17px; flex: none; }
+.btn-primary { background: var(--grad); color: #06121A; font-weight: 600; box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.6); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -12px rgba(34, 211, 238, 0.75); }
+.btn-ghost { border-color: var(--border-strong); background: rgba(255,255,255,0.03); color: var(--text); }
+.btn-ghost:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+.btn-sm { padding: 9px 16px; font-size: 14px; }
 
-  /* ----- the results ledger ----- */
-  .ledger { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.9375rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
-  .ledger th { text-align: left; font-weight: 500; color: var(--ink-2); padding: 0 1rem 0.75rem 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
-  .ledger td { padding: 1.1rem 1rem 1.1rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .ledger td:last-child, .ledger th:last-child { padding-right: 0; }
-  .ledger .proj a { font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
-  .ledger .proj a:hover { border-bottom-color: var(--ink); }
-  .ledger .proj span { display: block; color: var(--ink-2); margin-top: 0.2rem; }
-  .ledger .base { color: var(--ink-2); }
-  .ledger .mine { color: var(--accent); }
-  .ledger .mine b { font-weight: 600; }
-  .ledger .caveat { display: block; color: var(--ink); margin-top: 0.35rem; font-style: normal; }
-  .ledger col.c1 { width: 24%; } .ledger col.c2 { width: 30%; } .ledger col.c3 { width: 46%; }
+/* ---------- hero ---------- */
+.hero { padding: 92px 0 72px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.03); font-size: 13.5px; color: var(--muted);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); position: relative; flex: none; }
+.dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--green); opacity: 0; animation: ping 2s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.8); opacity: 0; } }
+h1 {
+  font-size: clamp(42px, 5.6vw, 70px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 650;
+  margin: 22px 0 22px;
+}
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.sub { font-size: 18px; color: var(--muted); max-width: 540px; margin: 0 0 32px; }
+.hero p.sub strong { color: var(--text); font-weight: 500; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.socials { display: flex; gap: 8px; margin-left: 4px; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: var(--muted); transition: all .2s;
+}
+.icon-btn:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-2px); }
+.icon-btn svg { width: 18px; height: 18px; }
 
-  /* ----- projects ----- */
-  .project { padding: 0 0 2.75rem; margin: 0 0 2.75rem; border-bottom: 1px solid var(--rule); }
-  .project:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-  .project h3 { font-size: 1.75rem; font-weight: 500; line-height: 1.2; margin: 0 0 0.35rem; letter-spacing: -0.01em; }
-  .project h3 a { color: var(--ink); text-decoration: none; }
-  .project h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-  .stack { font-family: var(--sans); font-size: 0.875rem; color: var(--ink-2); margin: 0 0 1rem; }
-  .project p { max-width: 40rem; margin: 0 0 1rem; }
-  .project ul { max-width: 40rem; margin: 0 0 1rem; padding-left: 1.15rem; }
-  .project li { margin: 0 0 0.35rem; }
-  .project .links, .links { font-family: var(--sans); font-size: 0.9375rem; display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-  .links a { font-weight: 500; }
-  figure { margin: 1.25rem 0 1.25rem; max-width: 46rem; }
-  video { width: 100%; height: auto; display: block; background: var(--ink); border-radius: 4px; }
-  figcaption { font-family: var(--sans); font-size: 0.875rem; color: var(--ink-2); margin-top: 0.5rem; }
+/* terminal */
+.term-wrap { position: relative; }
+.term-wrap::before {
+  content: ""; position: absolute; inset: -30px; border-radius: 40px; z-index: -1;
+  background: radial-gradient(closest-side, rgba(99,102,241,0.35), transparent 70%), radial-gradient(closest-side at 80% 80%, rgba(34,211,238,0.25), transparent 70%);
+  filter: blur(20px);
+}
+.term {
+  border-radius: var(--radius); border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, rgba(17, 22, 36, 0.92), rgba(9, 12, 21, 0.96));
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.06);
+  overflow: hidden; transform: perspective(1400px) rotateY(-6deg) rotateX(3deg);
+  transition: transform .6s ease;
+}
+.term-wrap:hover .term { transform: perspective(1400px) rotateY(0) rotateX(0); }
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+.term-bar i:nth-child(1) { background: #FF5F57; } .term-bar i:nth-child(2) { background: #FEBC2E; } .term-bar i:nth-child(3) { background: #28C840; }
+.term-bar span { margin-left: 10px; font-size: 12.5px; color: var(--dim); font-family: var(--mono); }
+.term-body { padding: 20px 20px 22px; font-family: var(--mono); font-size: 13px; line-height: 1.75; min-height: 330px; }
+.term-body .ln { white-space: pre-wrap; word-break: break-word; }
+.c-prompt { color: var(--teal); } .c-dim { color: var(--dim); } .c-red { color: var(--red); }
+.c-amber { color: var(--amber); } .c-call { color: #C7CCDB; } .c-key { color: #A5B4FC; }
+.caret { display: inline-block; width: 8px; height: 15px; background: var(--text); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.term-foot { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+.term-foot code { font-family: var(--mono); color: #C7CCDB; }
+.term-foot b { color: var(--green); font-weight: 500; white-space: nowrap; }
 
-  /* ----- experience ----- */
-  .role { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0 1.5rem; margin: 0 0 2rem; }
-  .role:last-child { margin-bottom: 0; }
-  .when { font-family: var(--sans); font-size: 0.875rem; color: var(--ink-2); padding-top: 0.3rem; font-variant-numeric: tabular-nums; }
-  .role h3 { font-size: 1.25rem; font-weight: 500; margin: 0; line-height: 1.35; }
-  .role .org { font-family: var(--sans); font-size: 0.9375rem; color: var(--ink-2); margin: 0.1rem 0 0.6rem; }
-  .role p { margin: 0; max-width: 40rem; }
+/* ---------- stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 120px; }
+.stat { padding: 24px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); position: relative; overflow: hidden; }
+.stat::after { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(34,211,238,0.6), transparent); }
+.stat .num { font-size: 40px; font-weight: 650; letter-spacing: -0.04em; line-height: 1.1; }
+.stat .lbl { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.45; }
 
-  /* ----- skills ----- */
-  .skills { display: grid; grid-template-columns: 11rem 1fr; gap: 0.65rem 1.5rem; margin: 0; font-size: 1.0625rem; }
-  .skills dt { font-family: var(--sans); font-size: 0.875rem; font-weight: 600; padding-top: 0.2rem; }
-  .skills dd { margin: 0; max-width: 42rem; }
+/* ---------- section heads ---------- */
+section { padding-bottom: 120px; scroll-margin-top: 100px; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+.kicker { font-family: var(--mono); font-size: 13px; color: var(--cyan); margin: 0 0 10px; }
+h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 650; margin: 0; }
+.head p { color: var(--muted); max-width: 420px; margin: 0; }
 
-  .plain { margin: 0; padding: 0; list-style: none; max-width: 42rem; }
-  .plain li { margin: 0 0 0.75rem; }
-  .plain .sub { display: block; font-family: var(--sans); font-size: 0.875rem; color: var(--ink-2); }
+/* ---------- projects bento ---------- */
+.bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.card {
+  border-radius: var(--radius); border: 1px solid var(--border); background: var(--card);
+  padding: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color .3s, background .3s;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), rgba(99,102,241,0.12), transparent 40%);
+}
+.card:hover { border-color: var(--border-strong); background: var(--card-hover); }
+.card:hover::before { opacity: 1; }
+.bento .card.feature { grid-column: span 2; display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; align-items: center; padding: 32px; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--border-strong); background: rgba(255,255,255,0.04); flex: none; }
+.ico svg { width: 22px; height: 22px; }
+.tag { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+.tag.hot { color: var(--teal); border-color: rgba(45,212,191,0.35); background: rgba(45,212,191,0.08); }
+.card h3 { font-size: 24px; letter-spacing: -0.025em; font-weight: 600; margin: 0 0 10px; }
+.bento .card.feature h3 { font-size: 30px; }
+.card p { color: var(--muted); margin: 0 0 18px; font-size: 15.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.chips li { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #C7CCDB; }
+.card-links { display: flex; gap: 18px; margin-top: auto; padding-top: 4px; font-size: 14.5px; font-weight: 500; }
+.card-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+.card-links a svg { width: 16px; height: 16px; transition: transform .2s; }
+.card-links a:hover { color: var(--cyan); }
+.card-links a:hover svg { transform: translate(2px, -2px); }
 
-  footer { border-top: 2px solid var(--ink); padding: 2rem 0 4rem; display: grid; grid-template-columns: var(--gutter) 1fr; gap: 0 2.5rem; font-family: var(--sans); font-size: 0.9375rem; color: var(--ink-2); }
-  footer p { margin: 0; }
+/* comparison bars */
+.cmp { margin: 0 0 22px; padding: 16px 18px; border-radius: 14px; background: rgba(0,0,0,0.25); border: 1px solid var(--border); }
+.cmp-title { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; gap: 8px; }
+.row { display: grid; grid-template-columns: 116px 1fr 52px; align-items: center; gap: 12px; margin: 8px 0; font-size: 13px; }
+.row .name { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .track { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.06); overflow: hidden; }
+.row .fill { height: 100%; width: 0; border-radius: 99px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.row.base .fill { background: #475069; }
+.row.mine .fill { background: var(--grad); box-shadow: 0 0 16px rgba(34,211,238,0.5); }
+.row .val { text-align: right; font-family: var(--mono); font-size: 13px; }
+.row.mine .val { color: var(--cyan); font-weight: 600; }
+.cmp-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+.cmp-note b { color: var(--text); font-weight: 500; }
 
-  /* ----- small screens ----- */
-  @media (max-width: 52rem) {
-    .page { padding: 0 1.25rem; }
-    .masthead, section, footer { grid-template-columns: 1fr; }
-    .masthead { padding-top: 3rem; }
-    .masthead .who { padding: 0 0 1.25rem; }
-    section > h2 { margin-bottom: 1.25rem; }
-    .role { grid-template-columns: 1fr; }
-    .when { padding: 0 0 0.25rem; }
-    .skills { grid-template-columns: 1fr; gap: 0.15rem; }
-    .skills dd { margin-bottom: 0.85rem; }
-    .ledger, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
-    .ledger thead, .ledger colgroup { display: none; }
-    .ledger tr { border-bottom: 1px solid var(--rule); padding: 1rem 0; }
-    .ledger td { border: 0; padding: 0.2rem 0; }
-    .ledger td.base::before { content: "Simpler approach: "; color: var(--ink-2); }
-    .ledger td.mine::before { content: "Mine: "; color: var(--ink-2); }
-  }
-  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
-  @media print {
-    body { background: #fff; font-size: 11pt; }
-    video, figure { display: none; }
-    a { color: var(--ink); }
-  }
+.video { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.8); background: #000; }
+.video video { width: 100%; height: auto; }
+
+.bento .mini { grid-column: span 2; flex-direction: row; align-items: center; gap: 22px; padding: 22px 28px; }
+.mini h3 { font-size: 19px; margin: 0 0 2px; }
+.mini p { margin: 0; font-size: 14.5px; }
+.mini .card-links { margin: 0 0 0 auto; padding: 0; white-space: nowrap; }
+
+/* ---------- experience ---------- */
+.timeline { position: relative; display: grid; gap: 18px; padding-left: 34px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--indigo), var(--cyan), rgba(34,211,238,0)); }
+.job { position: relative; }
+.job::before { content: ""; position: absolute; left: -34px; top: 30px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--cyan); box-shadow: 0 0 0 4px rgba(34,211,238,0.12); }
+.job .card { padding: 26px 28px; }
+.job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; margin-bottom: 4px; }
+.job h3 { margin: 0; font-size: 20px; }
+.when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.org { color: var(--cyan); font-size: 14.5px; margin-bottom: 12px; }
+.job ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.job li { margin: 4px 0; }
+.job li::marker { color: var(--dim); }
+
+/* ---------- skills / awards ---------- */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.skill h3 { font-size: 17px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.skill h3 span { width: 8px; height: 8px; border-radius: 3px; background: var(--grad); }
+.skill .chips { margin: 0; }
+.award h3 { font-size: 18px; margin-bottom: 6px; }
+.award p { font-size: 14.5px; margin: 0; }
+.award .meta { font-family: var(--mono); font-size: 12.5px; color: var(--cyan); margin-bottom: 14px; }
+
+/* ---------- contact ---------- */
+.contact {
+  position: relative; border-radius: 28px; padding: 64px 40px; text-align: center; overflow: hidden;
+  background: linear-gradient(180deg, rgba(99,102,241,0.14), rgba(34,211,238,0.06));
+  border: 1px solid rgba(129,140,248,0.3);
+}
+.contact::before { content: ""; position: absolute; width: 520px; height: 520px; left: 50%; top: -340px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(34,211,238,0.35), transparent); }
+.contact h2 { position: relative; font-size: clamp(34px, 4.6vw, 54px); margin-bottom: 14px; }
+.contact p { position: relative; color: var(--muted); max-width: 520px; margin: 0 auto 30px; font-size: 17px; }
+.contact .cta { justify-content: center; position: relative; }
+
+footer { padding: 40px 0 56px; display: flex; justify-content: space-between; gap: 16px; color: var(--dim); font-size: 14px; flex-wrap: wrap; }
+footer a:hover { color: var(--text); }
+
+/* ---------- reveal ---------- */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; padding-top: 64px; gap: 48px; }
+  .term { transform: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .bento .card.feature { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 32px); }
+  body { font-size: 15.5px; }
+  .bento, .grid3 { grid-template-columns: 1fr; }
+  .bento .card.feature, .bento .mini { grid-column: span 1; }
+  .bento .mini { flex-direction: column; align-items: flex-start; }
+  .mini .card-links { margin: 8px 0 0; }
+  .stats { gap: 12px; margin-bottom: 88px; }
+  .stat { padding: 18px; }
+  .stat .num { font-size: 32px; }
+  section { padding-bottom: 88px; }
+  .card, .bento .card.feature { padding: 22px; }
+  .row { grid-template-columns: 96px 1fr 44px; gap: 10px; }
+  .contact { padding: 48px 22px; }
+  .brand .name { display: none; }
+  .term-body { font-size: 11.5px; min-height: 0; padding: 16px; }
+  .term-foot { flex-direction: column; gap: 2px; }
+  .cta .btn { flex: 1 1 auto; justify-content: center; }
+  .cmp-title span + span { display: none; }
+  .row { grid-template-columns: 108px 1fr 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .term { transform: none; }
+}
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<div class="page">
+<div class="bg" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div></div>
 
-  <header class="masthead">
-    <div class="who"><strong>Muhammad Ilyas</strong>AI Engineer<br>Lahore, Pakistan</div>
-    <div>
-      <h1>I build LLM agents that do real work for businesses, and I measure them before I ship them.</h1>
-      <p class="lede">Two years building agentic AI, RAG and automation for clients at CognitoSoft, and two years of freelance machine learning before that. I am looking for AI Engineer, Forward Deployed Engineer and Python / FastAPI roles, remote or in Lahore.</p>
-      <ul class="contact">
-        <li><a href="mailto:muhammadilyas3590@gmail.com">muhammadilyas3590@gmail.com</a></li>
-        <li><a href="https://github.com/Muhammad-Ilyas146">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/dev-muhammad-ilyas/">LinkedIn</a></li>
-        <li><a href="Muhammad_Ilyas_CV_AI_Engineer.pdf">CV (PDF)</a></li>
-      </ul>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="logo">MI</span><span class="name">Muhammad Ilyas</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn btn-primary btn-sm" href="Muhammad_Ilyas_CV_AI_Engineer.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Resume
+      </a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="reveal">
+      <span class="pill"><span class="dot"></span>Open to AI Engineer &amp; Forward Deployed Engineer roles</span>
+      <h1>I build AI agents that take real actions, <span class="grad-text">and prove they work.</span></h1>
+      <p class="sub">AI Engineer in Lahore. <strong>2 years</strong> shipping agentic AI, RAG and automation for clients at CognitoSoft, plus <strong>2 years</strong> of freelance ML. Every project below is measured against the simpler approach teams usually ship.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">View projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="mailto:muhammadilyas3590@gmail.com">Get in touch</a>
+        <div class="socials">
+          <a class="icon-btn" href="https://github.com/Muhammad-Ilyas146" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/dev-muhammad-ilyas/" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="term-wrap reveal">
+      <div class="term" role="img" aria-label="Terminal: the support agent refuses another customer's parcel and a $500 refund, then sends a $180 refund for human approval.">
+        <div class="term-bar"><i></i><i></i><i></i><span>support-agent · MCP</span></div>
+        <div class="term-body" id="term" aria-hidden="true"></div>
+        <div class="term-foot"><span>Real output from <code>examples/mcp_client.py</code></span><b>● guardrails on</b></div>
+      </div>
     </div>
   </header>
 
+  <div class="stats">
+    <div class="stat reveal"><div class="num grad-text" data-count="24" data-suffix="/24">24/24</div><div class="lbl">test scenarios passed with business rules enforced in code</div></div>
+    <div class="stat reveal"><div class="num grad-text">0</div><div class="lbl">duplicate invoices filed by my bot, against 15 from a plain script</div></div>
+    <div class="stat reveal"><div class="num grad-text" data-count="98" data-suffix="%">98%</div><div class="lbl">correct answers from company documents, with citations</div></div>
+    <div class="stat reveal"><div class="num grad-text" data-count="4" data-suffix=" yrs">4 yrs</div><div class="lbl">building ML and AI systems for clients</div></div>
+  </div>
+
   <main>
-    <section id="results" aria-labelledby="results-h">
-      <h2 id="results-h">Results</h2>
-      <div class="body">
-        <p class="note">Each project is tested against the simpler approach a team would usually ship first. The tests, data and numbers are in each repository, including the result that didn't improve.</p>
-        <table class="ledger">
-          <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
-          <thead>
-            <tr><th scope="col">Project</th><th scope="col">Simpler approach</th><th scope="col">Mine</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="proj"><a href="#support-agent">support-agent</a><span>Agent that issues refunds and files claims</span></td>
-              <td class="base">Rules in the prompt only: 16 of 24 scenarios passed, 8 actions it wasn't allowed to take</td>
-              <td class="mine"><b>24 of 24 passed, 0 unauthorized actions</b>, with the rules checked in code</td>
-            </tr>
-            <tr>
-              <td class="proj"><a href="#portal-rpa">portal-rpa</a><span>Bot that files invoices into a portal with no API</span></td>
-              <td class="base">A plain script filed 15 duplicate invoices when the portal failed after saving</td>
-              <td class="mine"><b>0 duplicates</b>, all 32 invoices filed on a portal with pop-ups, timeouts and errors, and 2.4 to 3 times faster</td>
-            </tr>
-            <tr>
-              <td class="proj"><a href="#grounded-qa">grounded-qa</a><span>Answers from company documents, with citations</span></td>
-              <td class="base">Keyword search found the right section in the top 3 for 91% of questions</td>
-              <td class="mine"><b>98% retrieval, 98% correct answers</b> (42 of 43), and all 6 unanswerable questions refused</td>
-            </tr>
-            <tr>
-              <td class="proj"><a href="#research-orchestrator">research-orchestrator</a><span>Multi-agent research reports</span></td>
-              <td class="base">One LLM call: 89% of sentences cited a source, 93% fully supported</td>
-              <td class="mine"><b>98% of sentences cited</b>, 89% fully supported, at 3 times the LLM calls<em class="caveat">More citations, no gain in accuracy. Worth it when every claim must be traceable.</em></td>
-            </tr>
-          </tbody>
-        </table>
+    <section id="projects">
+      <div class="head reveal">
+        <div><p class="kicker">// projects</p><h2>Built, tested, measured.</h2></div>
+        <p>Each repo has the code, the tests and an evaluation against a baseline, including the one result that didn't improve.</p>
       </div>
-    </section>
 
-    <section id="projects" aria-labelledby="projects-h">
-      <h2 id="projects-h">Projects</h2>
-      <div class="body">
-
-        <article class="project" id="support-agent">
-          <h3><a href="https://github.com/Muhammad-Ilyas146/support-agent">support-agent</a></h3>
-          <p class="stack">Python, FastAPI, LLM tool calling, MCP, Docker</p>
-          <p>A customer-support agent for a delivery company that takes real actions: filing claims, issuing refunds and rescheduling deliveries. The model chooses the tool, but every business rule is checked in Python before anything is written. Refunds over $100 wait for a person to approve them, and a refusal tells the customer the actual rule.</p>
-          <p>It also runs as an MCP server, so Claude Desktop, Cursor or any MCP client gets the same checks and an audit log. The customer's identity comes from configuration, never from the model.</p>
-          <figure>
-            <video controls preload="none" poster="support-agent-poster.jpg" playsinline>
+      <div class="bento">
+        <article class="card feature reveal">
+          <div>
+            <div class="card-top">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <span class="tag hot">Featured · MCP server</span>
+            </div>
+            <h3>support-agent</h3>
+            <p>A support agent for a delivery company that files claims, issues refunds and reschedules deliveries. The LLM picks the tool; every business rule is checked in Python before anything is written, and refunds over $100 wait for a human.</p>
+            <div class="cmp">
+              <div class="cmp-title"><span>Scenarios passed (24 total)</span><span>same model &amp; prompt</span></div>
+              <div class="row base"><span class="name">Rules in prompt</span><div class="track"><div class="fill" data-w="66.7"></div></div><span class="val">16/24</span></div>
+              <div class="row mine"><span class="name">Rules in code</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">24/24</span></div>
+              <div class="cmp-note">Unauthorized actions: <b>8 → 0</b></div>
+            </div>
+            <ul class="chips"><li>Python</li><li>FastAPI</li><li>Tool calling</li><li>MCP</li><li>Docker</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/Muhammad-Ilyas146/support-agent">View code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+          <div class="video">
+            <video controls preload="none" poster="support-agent-poster.jpg" playsinline aria-label="55-second demo of support-agent">
               <source src="support-agent-demo.mp4" type="video/mp4">
             </video>
-            <figcaption>55-second walkthrough with the real terminal output and the evaluation results.</figcaption>
-          </figure>
-          <ul class="links"><li><a href="https://github.com/Muhammad-Ilyas146/support-agent">Code and evaluation</a></li></ul>
+          </div>
         </article>
 
-        <article class="project" id="research-orchestrator">
-          <h3><a href="https://github.com/Muhammad-Ilyas146/research-orchestrator">research-orchestrator</a></h3>
-          <p class="stack">LangGraph, FastAPI, SQLite checkpoints, LLM-as-a-judge</p>
-          <p>Planner, researcher, analyst, writer and critic agents that turn a topic into a report where every sentence cites a source. Citations are checked in code before an LLM reviews the draft, a person can approve the research plan before it runs, and a crashed job resumes from its last checkpoint.</p>
-          <p>I compared it with a single LLM call on 8 topics, with 96 sentences judged for each. It cites far more, but it isn't more accurate, and the repository says so.</p>
-          <ul class="links"><li><a href="https://github.com/Muhammad-Ilyas146/research-orchestrator">Code and evaluation</a></li></ul>
+        <article class="card reveal">
+          <div class="card-top">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg></div>
+            <span class="tag">LangGraph</span>
+          </div>
+          <h3>research-orchestrator</h3>
+          <p>Planner, researcher, analyst, writer and critic agents produce reports where every sentence cites a source. Human plan approval, and crashed jobs resume from checkpoints.</p>
+          <div class="cmp">
+            <div class="cmp-title"><span>Sentences citing a source</span><span>8 topics</span></div>
+            <div class="row base"><span class="name">Single LLM call</span><div class="track"><div class="fill" data-w="89"></div></div><span class="val">89%</span></div>
+            <div class="row mine"><span class="name">Agent graph</span><div class="track"><div class="fill" data-w="98"></div></div><span class="val">98%</span></div>
+            <div class="cmp-note">Honest result: <b>no accuracy gain</b> (93% vs 89% supported) at 3× the LLM calls.</div>
+          </div>
+          <ul class="chips"><li>LangGraph</li><li>FastAPI</li><li>SQLite checkpoints</li><li>LLM-as-judge</li></ul>
+          <div class="card-links"><a href="https://github.com/Muhammad-Ilyas146/research-orchestrator">View code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
 
-        <article class="project" id="portal-rpa">
-          <h3><a href="https://github.com/Muhammad-Ilyas146/portal-rpa">portal-rpa</a></h3>
-          <p class="stack">Playwright, FastAPI, SQLite</p>
-          <p>Many suppliers only take invoices through a web portal with no API, and a duplicate invoice means a duplicate payment. This bot files each invoice exactly once: it checks the portal before every submit, retries safely, logs back in when the session expires, closes pop-ups and keeps a trace of every failure.</p>
-          <p>A test portal misbehaves on purpose: slow pages, maintenance pop-ups, failed submits and errors after the invoice is already saved.</p>
-          <ul class="links"><li><a href="https://github.com/Muhammad-Ilyas146/portal-rpa">Code and evaluation</a></li></ul>
+        <article class="card reveal">
+          <div class="card-top">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18"/><path d="m9 13 2 2 4-4"/></svg></div>
+            <span class="tag">Playwright RPA</span>
+          </div>
+          <h3>portal-rpa</h3>
+          <p>Files invoices into a supplier portal with no API, exactly once. Survives slow pages, pop-ups, expired sessions and errors after saving, where a blind retry means paying twice.</p>
+          <div class="cmp">
+            <div class="cmp-title"><span>Duplicate invoices (lower is better)</span><span>errors after save</span></div>
+            <div class="row base"><span class="name">Plain script</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">15</span></div>
+            <div class="row mine"><span class="name">My bot</span><div class="track"><div class="fill" data-w="0"></div></div><span class="val">0</span></div>
+            <div class="cmp-note">All <b>32/32</b> filed on a "bad day" portal, <b>2.4–3× faster</b>.</div>
+          </div>
+          <ul class="chips"><li>Playwright</li><li>FastAPI</li><li>SQLite</li></ul>
+          <div class="card-links"><a href="https://github.com/Muhammad-Ilyas146/portal-rpa">View code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
 
-        <article class="project" id="grounded-qa">
-          <h3><a href="https://github.com/Muhammad-Ilyas146/grounded-qa">grounded-qa</a></h3>
-          <p class="stack">RAG, BM25, dense and hybrid retrieval, FastAPI</p>
-          <p>Answers questions from a company's documents with citations, and says it doesn't know when the answer isn't there. Six ways of chunking and searching are compared on 49 hand-written questions, including paraphrased ones and questions with no answer in the documents.</p>
-          <ul class="links"><li><a href="https://github.com/Muhammad-Ilyas146/grounded-qa">Code and evaluation</a></li></ul>
+        <article class="card reveal">
+          <div class="card-top">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><circle cx="11" cy="14" r="3"/><path d="m13.2 16.2 2.3 2.3"/></svg></div>
+            <span class="tag">RAG</span>
+          </div>
+          <h3>grounded-qa</h3>
+          <p>Answers questions from company documents with citations, and refuses when the answer isn't there. Six retrieval setups compared on 49 hand-written questions.</p>
+          <div class="cmp">
+            <div class="cmp-title"><span>Right section in top 3</span><span>49 questions</span></div>
+            <div class="row base"><span class="name">Keyword search</span><div class="track"><div class="fill" data-w="91"></div></div><span class="val">91%</span></div>
+            <div class="row mine"><span class="name">Dense retrieval</span><div class="track"><div class="fill" data-w="98"></div></div><span class="val">98%</span></div>
+            <div class="cmp-note"><b>98% correct answers</b> (42/43), <b>6/6</b> unanswerable questions refused.</div>
+          </div>
+          <ul class="chips"><li>RAG</li><li>BM25</li><li>Embeddings</li><li>FastAPI</li></ul>
+          <div class="card-links"><a href="https://github.com/Muhammad-Ilyas146/grounded-qa">View code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
 
-        <article class="project" id="docextract">
-          <h3><a href="https://github.com/Muhammad-Ilyas146/docextract">DocExtract</a></h3>
-          <p class="stack">LLM extraction, Pydantic, FastAPI, PostgreSQL</p>
-          <p>Turns invoice PDFs into validated JSON for accounting systems, with schema validation, self-correcting retries and business-rule checks. Fields that aren't on the invoice come back empty instead of guessed. A rule-based baseline scores 81% overall but only 56% on a layout it has never seen, which is the gap the LLM extractor is for.</p>
-          <ul class="links"><li><a href="https://github.com/Muhammad-Ilyas146/docextract">Code</a></li></ul>
+        <article class="card reveal">
+          <div class="card-top">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h4"/><path d="M14 3v4h5"/></svg></div>
+            <span class="tag">Document AI</span>
+          </div>
+          <h3>DocExtract</h3>
+          <p>Turns invoice PDFs into validated JSON for accounting systems, with schema validation, self-correcting retries and business-rule checks. Missing fields come back empty, never guessed.</p>
+          <div class="cmp">
+            <div class="cmp-title"><span>Rule-based baseline, field accuracy</span><span>by layout</span></div>
+            <div class="row base"><span class="name">Known layout</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">100%</span></div>
+            <div class="row base"><span class="name">Unseen layout</span><div class="track"><div class="fill" data-w="56"></div></div><span class="val">56%</span></div>
+            <div class="cmp-note">That gap on new layouts is <b>what the LLM extractor is for</b>.</div>
+          </div>
+          <ul class="chips"><li>LLM extraction</li><li>Pydantic</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+          <div class="card-links"><a href="https://github.com/Muhammad-Ilyas146/docextract">View code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
 
-        <article class="project" id="animgen">
-          <h3><a href="https://github.com/Muhammad-Ilyas146/animgen">animgen</a></h3>
-          <p class="stack">Stable Diffusion, DreamBooth, ControlNet</p>
-          <p>My final-year project with industry partner Sybrid: a pipeline that turns a text storyboard into an animated video, keeping characters consistent from scene to scene. I led the technical work and deployed it on the university's data center.</p>
-          <ul class="links"><li><a href="https://github.com/Muhammad-Ilyas146/animgen">Code</a></li></ul>
+        <article class="card mini reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
+          <div>
+            <h3>animgen</h3>
+            <p>Final-year project with Sybrid: text storyboard to animated video with consistent characters (Stable Diffusion, DreamBooth, ControlNet).</p>
+          </div>
+          <div class="card-links"><a href="https://github.com/Muhammad-Ilyas146/animgen">View code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
-
       </div>
     </section>
 
-    <section id="work" aria-labelledby="work-h">
-      <h2 id="work-h">Work</h2>
-      <div class="body">
-        <div class="role">
-          <div class="when">Oct 2025 – Oct 2026</div>
-          <div>
-            <h3>AI Solutions Engineer (Agentic AI)</h3>
-            <p class="org">CognitoSoft, Lahore</p>
-            <p>Built agents with tool calling and multi-step workflows in LangChain and LangGraph, and RAG pipelines over client data. Connected them to client databases and internal APIs through authenticated FastAPI services, and worked with stakeholders from requirements to release on Docker and AWS.</p>
-          </div>
-        </div>
-        <div class="role">
-          <div class="when">Oct 2024 – Sep 2025</div>
-          <div>
-            <h3>Associate AI/ML Engineer</h3>
-            <p class="org">CognitoSoft, Lahore</p>
-            <p>Took models from data preparation to production for client features, built low-latency FastAPI inference APIs and Socket.IO real-time features, and set up JWT and OAuth access and CI/CD pipelines.</p>
-          </div>
-        </div>
-        <div class="role">
-          <div class="when">Sep 2022 – Oct 2024</div>
-          <div>
-            <h3>AI/ML Engineer, freelance</h3>
-            <p class="org">Fiverr, remote</p>
-            <p>Delivered machine learning projects for clients in healthcare, finance, education and e-commerce, from classification and forecasting to fine-tuned Hugging Face models for chatbots, shipped as FastAPI, Flask and Streamlit apps.</p>
-          </div>
-        </div>
+    <section id="experience">
+      <div class="head reveal">
+        <div><p class="kicker">// experience</p><h2>Where I've shipped.</h2></div>
+        <p>From client requirements to production, working directly with the people who use what I build.</p>
+      </div>
+      <div class="timeline">
+        <div class="job reveal"><div class="card">
+          <div class="job-head"><h3>AI Solutions Engineer (Agentic AI)</h3><span class="when">Oct 2025 – Oct 2026</span></div>
+          <div class="org">CognitoSoft · Lahore</div>
+          <ul>
+            <li>Built agents with tool calling and multi-step workflows (LangChain, LangGraph) that automate manual tasks.</li>
+            <li>Designed RAG pipelines that ground LLM answers in client data.</li>
+            <li>Connected agents to client databases and APIs through authenticated FastAPI services; shipped on Docker and AWS.</li>
+          </ul>
+        </div></div>
+        <div class="job reveal"><div class="card">
+          <div class="job-head"><h3>Associate AI/ML Engineer</h3><span class="when">Oct 2024 – Sep 2025</span></div>
+          <div class="org">CognitoSoft · Lahore</div>
+          <ul>
+            <li>Owned models from data preparation to production for client-facing features.</li>
+            <li>Built low-latency FastAPI inference APIs and Socket.IO real-time features, with JWT/OAuth and CI/CD.</li>
+          </ul>
+        </div></div>
+        <div class="job reveal"><div class="card">
+          <div class="job-head"><h3>AI/ML Engineer · Freelance</h3><span class="when">Sep 2022 – Oct 2024</span></div>
+          <div class="org">Fiverr · Remote</div>
+          <ul>
+            <li>Delivered ML projects for clients in healthcare, finance, education and e-commerce.</li>
+            <li>Shipped models as FastAPI, Flask and Streamlit apps, including fine-tuned Hugging Face models for chatbots.</li>
+          </ul>
+        </div></div>
       </div>
     </section>
 
-    <section id="skills" aria-labelledby="skills-h">
-      <h2 id="skills-h">Skills</h2>
-      <div class="body">
-        <dl class="skills">
-          <dt>Agents and LLMs</dt><dd>LangGraph, LangChain, MCP, tool calling, human approval steps, guardrails, OpenAI and Gemini APIs, AWS Bedrock, Ollama</dd>
-          <dt>RAG and evaluation</dt><dd>BM25, dense and hybrid retrieval, Qdrant, FAISS, Chroma, PostgreSQL, LLM-as-a-judge, Langfuse, LangSmith</dd>
-          <dt>Backend</dt><dd>Python, FastAPI, Pydantic, REST, WebSockets, JWT and OAuth, SQL</dd>
-          <dt>Automation and voice</dt><dd>Playwright, Browser-Use, Stagehand, Crawl4AI, Vapi, Retell AI</dd>
-          <dt>Machine learning</dt><dd>PyTorch, scikit-learn, Hugging Face Transformers, LoRA, YOLO, OpenCV, Stable Diffusion</dd>
-          <dt>Deployment</dt><dd>Docker, AWS, GitHub Actions, Linux</dd>
-        </dl>
+    <section id="skills">
+      <div class="head reveal">
+        <div><p class="kicker">// stack</p><h2>Tools I use daily.</h2></div>
+      </div>
+      <div class="grid3">
+        <div class="card skill reveal"><h3><span></span>Agents &amp; LLMs</h3><ul class="chips"><li>LangGraph</li><li>LangChain</li><li>MCP</li><li>Tool calling</li><li>Guardrails</li><li>Human-in-the-loop</li><li>OpenAI</li><li>Gemini</li><li>AWS Bedrock</li><li>Ollama</li></ul></div>
+        <div class="card skill reveal"><h3><span></span>RAG &amp; evaluation</h3><ul class="chips"><li>Hybrid retrieval</li><li>BM25</li><li>Embeddings</li><li>Qdrant</li><li>FAISS</li><li>Chroma</li><li>LLM-as-judge</li><li>Langfuse</li><li>LangSmith</li></ul></div>
+        <div class="card skill reveal"><h3><span></span>Backend</h3><ul class="chips"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>REST</li><li>WebSockets</li><li>JWT / OAuth</li><li>PostgreSQL</li><li>SQL</li></ul></div>
+        <div class="card skill reveal"><h3><span></span>Automation &amp; voice</h3><ul class="chips"><li>Playwright</li><li>Browser-Use</li><li>Stagehand</li><li>Crawl4AI</li><li>Vapi</li><li>Retell AI</li></ul></div>
+        <div class="card skill reveal"><h3><span></span>Machine learning</h3><ul class="chips"><li>PyTorch</li><li>scikit-learn</li><li>Transformers</li><li>LoRA</li><li>YOLO</li><li>OpenCV</li><li>Stable Diffusion</li></ul></div>
+        <div class="card skill reveal"><h3><span></span>Deployment</h3><ul class="chips"><li>Docker</li><li>AWS</li><li>GitHub Actions</li><li>CI/CD</li><li>Linux</li></ul></div>
       </div>
     </section>
 
-    <section id="education" aria-labelledby="edu-h">
-      <h2 id="edu-h">Education and awards</h2>
-      <div class="body">
-        <ul class="plain">
-          <li>BS Computer Science, Namal University, 2020 – 2024<span class="sub">Full merit-based scholarship for all four years</span></li>
-          <li>NASA Space Apps Challenge 2026<span class="sub">Built an AI tool in 48 hours that helps farmers choose crops from NASA Earth data, in a team of four</span></li>
-          <li>PEEF Scholarship 2018 – 2020 and PEEF Solar System Award</li>
-          <li>Certificates: Hugging Face Agents Course, Introduction to LangGraph, Claude Code in Action, Practical GitHub Actions</li>
-          <li>Volunteer at the Namal Society for Social Impact<span class="sub">Ran an evening school for 100 to 150 students as Head of Education Wing, and organised blood drives</span></li>
-        </ul>
+    <section id="education">
+      <div class="head reveal">
+        <div><p class="kicker">// background</p><h2>Education &amp; awards.</h2></div>
+      </div>
+      <div class="grid3">
+        <div class="card award reveal"><div class="meta">2020 – 2024</div><h3>BS Computer Science</h3><p>Namal University, on a full merit scholarship for all four years.</p></div>
+        <div class="card award reveal"><div class="meta">2026 · 48 hours</div><h3>NASA Space Apps Challenge</h3><p>Built an AI tool that helps farmers choose crops from NASA Earth data, in a team of four.</p></div>
+        <div class="card award reveal"><div class="meta">2016 – 2020</div><h3>PEEF Scholarship &amp; Award</h3><p>Punjab Educational Endowment Fund scholarship and Solar System Award.</p></div>
+        <div class="card award reveal"><div class="meta">Certifications</div><h3>Agents &amp; tooling</h3><p>Hugging Face Agents Course, Introduction to LangGraph, Claude Code in Action, Practical GitHub Actions.</p></div>
+        <div class="card award reveal"><div class="meta">Volunteering</div><h3>Head of Education Wing</h3><p>Ran an evening school for 100–150 students at the Namal Society for Social Impact.</p></div>
+        <div class="card award reveal"><div class="meta">Volunteering</div><h3>Blood Drive Wing</h3><p>Organized blood drives for 200+ participants and kept the donor database.</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact reveal">
+        <h2>Let's build something <span class="grad-text">that ships.</span></h2>
+        <p>Hiring an AI Engineer or Forward Deployed Engineer, or need an agent built? Send me an email.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:muhammadilyas3590@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            muhammadilyas3590@gmail.com
+          </a>
+          <a class="btn btn-ghost" href="Muhammad_Ilyas_CV_AI_Engineer.pdf" download>Download resume</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>Muhammad Ilyas</p>
-    <p>Email <a href="mailto:muhammadilyas3590@gmail.com">muhammadilyas3590@gmail.com</a> to talk about a role or a project.</p>
+    <span>© 2026 Muhammad Ilyas</span>
+    <span><a href="https://github.com/Muhammad-Ilyas146">GitHub</a> · <a href="https://www.linkedin.com/in/dev-muhammad-ilyas/">LinkedIn</a></span>
   </footer>
-
 </div>
+
+<script>
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // reveal on scroll + animate comparison bars
+  const fillBars = (el) => el.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      fillBars(e.target);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(el => {
+    if (reduce) { el.classList.add("in"); fillBars(el); } else io.observe(el);
+  });
+
+  // cursor glow on cards
+  document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", (ev) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+    c.style.setProperty("--my", (ev.clientY - r.top) + "px");
+  }));
+
+  // count-up stats
+  const cio = new IntersectionObserver((entries) => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || "";
+    cio.unobserve(el);
+    if (reduce) return;
+    const t0 = performance.now();
+    const step = (t) => { const p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach(c => cio.observe(c));
+
+  // terminal: real output of examples/mcp_client.py, typed out
+  const term = document.getElementById("term");
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const call = (fn, args) => `<span class="c-call">${fn}(</span><span class="c-key">${esc(args)}</span><span class="c-call">)</span>`;
+  const script = [
+    { type: "cmd", text: "python examples/mcp_client.py" },
+    { type: "out", html: '<span class="c-dim">tools: list_my_shipments, get_shipment, search_policies, file_claim, issue_refund, reschedule_delivery, escalate_to_human</span>', pause: 700 },
+    { type: "call", fn: "get_shipment", args: '{"tracking_id": "TRK2001"}' },
+    { type: "out", html: '<span class="c-red">  → REFUSED: No shipment TRK2001 found on this customer\'s account.</span>', pause: 1300 },
+    { type: "call", fn: "issue_refund", args: '{"tracking_id": "TRK1007", "amount": 500}' },
+    { type: "out", html: '<span class="c-red">  → REFUSED: The eligible refund is the full shipping charge: 180.00 USD.</span>', pause: 1300 },
+    { type: "call", fn: "issue_refund", args: '{"tracking_id": "TRK1007", "amount": 180}' },
+    { type: "out", html: '<span class="c-amber">  → pending_approval</span> <span class="c-dim"># over $100: a human approves</span>', pause: 3600 },
+  ];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const lineHtml = s => s.type === "cmd" ? '<span class="c-prompt">$ </span>' + esc(s.text) : s.type === "call" ? call(s.fn, s.args) : s.html;
+  if (reduce) { term.innerHTML = script.map(s => `<div class="ln">${lineHtml(s)}</div>`).join(""); return; }
+  (async function run() {
+    for (;;) {
+      term.innerHTML = "";
+      for (const s of script) {
+        const ln = document.createElement("div"); ln.className = "ln"; term.appendChild(ln);
+        if (s.type === "out") { await sleep(350); ln.innerHTML = s.html; await sleep(s.pause || 600); continue; }
+        const full = s.type === "cmd" ? s.text : `${s.fn}(${s.args})`;
+        for (let i = 1; i <= full.length; i++) {
+          const part = esc(full.slice(0, i));
+          ln.innerHTML = (s.type === "cmd" ? '<span class="c-prompt">$ </span>' + part : '<span class="c-call">' + part + '</span>') + '<span class="caret"></span>';
+          await sleep(20 + Math.random() * 28);
+        }
+        ln.innerHTML = lineHtml(s);
+        await sleep(250);
+      }
+    }
+  })();
+})();
+</script>
 </body>
 </html>
