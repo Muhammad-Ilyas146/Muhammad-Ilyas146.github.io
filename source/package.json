@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild room.js --bundle --minify --format=esm --loader:.bin=binary --outfile=../assets/room.js && esbuild main.js --bundle --minify --format=esm --external:./room.js --outfile=../assets/main.js"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
